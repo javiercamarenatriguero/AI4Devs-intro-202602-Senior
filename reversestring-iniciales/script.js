@@ -1,14 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Grab DOM elements
     const textInput = document.getElementById('textInput');
-    const invertBtn = document.getElementById('invertBtn');
     const resultDiv = document.getElementById('result');
 
     // 2. Core inversion logic
     const invertString = (str) => {
-        // split('') converts string to array
-        // reverse() reverses the array in place
-        // join('') converts the array back to a string
         return str.split('').reverse().join('');
     };
 
@@ -16,25 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const handleInvert = () => {
         const inputText = textInput.value;
         
-        if (!inputText.trim()) {
-            resultDiv.textContent = 'Please enter some text.';
-            resultDiv.style.color = '#d9534f'; // red for error
+        // If the input is empty, clear the result display
+        if (!inputText) {
+            resultDiv.textContent = '';
             return;
         }
 
-        const invertedText = invertString(inputText);
-        resultDiv.textContent = invertedText;
-        resultDiv.style.color = '#333'; // reset color
+        // Output the inverted text instantly
+        resultDiv.textContent = invertString(inputText);
     };
 
-    // 4. Event Listeners
-    // Trigger on button click
-    invertBtn.addEventListener('click', handleInvert);
-
-    // Trigger on 'Enter' key press for better UX
-    textInput.addEventListener('keypress', (event) => {
-        if (event.key === 'Enter') {
-            handleInvert();
-        }
-    });
+    // 4. Real-time Event Listener
+    // The 'input' event fires immediately on typing, pasting, or deleting
+    textInput.addEventListener('input', handleInvert);
 });
